@@ -1,0 +1,4284 @@
+{
+	"info": {
+		"_postman_id": "aa535f11-2298-45ab-ac7b-3d55456ec41d",
+		"name": "Inwarranty-flow collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29738350",
+		"_collection_link": "https://lively-meteor-16711.postman.co/workspace/SDET-with-Abhishek~f864a182-fc79-4e69-a05d-7d16357bd21e/collection/29738350-aa535f11-2298-45ab-ac7b-3d55456ec41d?action=share&source=collection_link&creator=29738350"
+	},
+	"item": [
+		{
+			"name": "LoginAPIRequestForFrontDeskPositiveTestCase",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"console.log(\"Inside Pre Request\")",
+							"",
+							"//How to create local variable",
+							"pm.variables.set(\"username\",\"Abhishek\")",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Running Positive Test Cases\")",
+							"",
+							"",
+							"var responseBody = pm.response.json()",
+							"pm.test(\"Status Code should be 200\", function (){",
+							"    pm.response.to.have.status(200)",
+							"})",
+							"",
+							"var responseBody = pm.response.json()",
+							"pm.test(\"Response message should be success\",function (){",
+							"    pm.expect(responseBody.message).to.be.eql(\"Success\")",
+							"})",
+							"",
+							"pm.test(\"Token should be valid\", function(){",
+							"    var token = pm.response.json().data.token",
+							"    pm.expect(token.split(\".\")).to.have.length(3)",
+							"})",
+							"",
+							"",
+							"const jsonSchema={",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"message\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"data\": {",
+							"      \"type\": \"object\",",
+							"      \"properties\": {",
+							"        \"token\": {",
+							"          \"type\": \"string\"",
+							"        }",
+							"      },",
+							"      \"required\": [",
+							"        \"token\"",
+							"      ]",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"message\",",
+							"    \"data\"",
+							"  ]",
+							"}",
+							"",
+							"pm.test(\"Validate json schema\", function(){",
+							"    pm.response.to.have.jsonSchema(jsonSchema)",
+							"})",
+							"",
+							"pm.test(\"Verify response time is less than 150 ms\", function (){",
+							"    pm.expect(pm.response.responseTime).to.below(150)",
+							"})",
+							"",
+							"",
+							"pm.test(\"Verify token is not null\", function(){",
+							"    pm.expect(responseBody.data.token).to.be.not.null",
+							"})",
+							"",
+							"pm.collectionVariables.set(\"fdtoken\",responseBody.data.token)",
+							"",
+							"console.log(pm.environment.get(\"BASE_URL\"))",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"iamfd\",\n    \"password\": \"password\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/login?random={{username}}",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"login"
+					],
+					"query": [
+						{
+							"key": "random",
+							"value": "{{username}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginAPIRequestForFrontDeskNegativeTestingWithInvalidCredentials",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"console.log(\"Inside Pre Request\")",
+							"console.log(\"Entering Invalid Credentials For Invalid Credentials\")",
+							"",
+							"var invalidUsername = \"iamfd12\"",
+							"var invalidPassword = \"wrongpassword\"",
+							"",
+							"",
+							"pm.variables.set(\"invalidUsername\",invalidUsername)",
+							"pm.variables.set(\"invalidPassword\",invalidPassword)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Running Negative Test Cases\")",
+							"",
+							"",
+							"pm.test(\"Validate Correct Error Message is Shown\",function(){",
+							"    pm.expect(pm.response.json().message).to.eql(\"Invalid username or password\")",
+							"})",
+							"",
+							"pm.test(\"Status code should be 401 - Unauthorized\",function(){",
+							"    pm.response.to.have.status(401)",
+							"})",
+							"",
+							"const jsonSchema={",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"status\": {",
+							"      \"type\": \"integer\"",
+							"    },",
+							"    \"message\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"name\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"isPublic\": {",
+							"      \"type\": \"boolean\"",
+							"    },",
+							"    \"isOperational\": {",
+							"      \"type\": \"boolean\"",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"status\",",
+							"    \"message\",",
+							"    \"name\",",
+							"    \"isPublic\",",
+							"    \"isOperational\"",
+							"  ]",
+							"}",
+							"",
+							"pm.test(\"Validate json schema\", function(){",
+							"    pm.response.to.have.jsonSchema(jsonSchema)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"{{invalidUsername}}\",\n    \"password\": \"{{invalidPassword}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/login?random={{username}}",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"login"
+					],
+					"query": [
+						{
+							"key": "random",
+							"value": "{{username}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginAPIRequestForFrontDeskNegativeTestingWithNoCredentials",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"console.log(\"Inside Pre Request\")",
+							"console.log(\"Entering Invalid Credentials For No Credentials\")",
+							"",
+							"var invalidUsername = \"\"",
+							"var invalidPassword = \"\"",
+							"",
+							"",
+							"pm.variables.set(\"invalidUsername\",invalidUsername)",
+							"pm.variables.set(\"invalidPassword\",invalidPassword)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Running Negative Test Cases for No Credentials\")",
+							"",
+							"",
+							"pm.test(\"Validate Correct Error Message is Shown\",function(){",
+							"    pm.expect(pm.response.json().message).to.eql(\"Invalid request\")",
+							"})",
+							"",
+							"pm.test(\"Status code should be 400 - Bad Request\",function(){",
+							"    pm.response.to.have.status(400)",
+							"})",
+							"",
+							"const jsonSchema={",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"status\": {",
+							"      \"type\": \"integer\"",
+							"    },",
+							"    \"message\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"name\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"isPublic\": {",
+							"      \"type\": \"boolean\"",
+							"    },",
+							"    \"isOperational\": {",
+							"      \"type\": \"boolean\"",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"status\",",
+							"    \"message\",",
+							"    \"name\",",
+							"    \"isPublic\",",
+							"    \"isOperational\"",
+							"  ]",
+							"}",
+							"",
+							"pm.test(\"Validate json schema\", function(){",
+							"    pm.response.to.have.jsonSchema(jsonSchema)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"{{invalidUsername}}\",\n    \"password\": \"{{invalidPassword}}\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/login?random={{username}}",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"login"
+					],
+					"query": [
+						{
+							"key": "random",
+							"value": "{{username}}"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UserDetailsAPIRequestForFrontDeskPositiveTC",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Positive Tests For User Details API Request for FD User\")",
+							"var responseBody = pm.response.json()",
+							"const responseSchema = {",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"message\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"data\": {",
+							"      \"type\": \"object\",",
+							"      \"properties\": {",
+							"        \"id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"first_name\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"last_name\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"login_id\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"mobile_number\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"email_id\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"password\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"reset_password_date\": {",
+							"          \"type\": \"null\"",
+							"        },",
+							"        \"lock_status\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"is_active\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"mst_role_id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"mst_service_location_id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"created_at\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"modified_at\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"role_name\": {",
+							"          \"type\": \"string\"",
+							"        },",
+							"        \"service_location\": {",
+							"          \"type\": \"string\"",
+							"        }",
+							"      },",
+							"      \"required\": [",
+							"        \"id\",",
+							"        \"first_name\",",
+							"        \"last_name\",",
+							"        \"login_id\",",
+							"        \"mobile_number\",",
+							"        \"email_id\",",
+							"        \"password\",",
+							"        \"reset_password_date\",",
+							"        \"lock_status\",",
+							"        \"is_active\",",
+							"        \"mst_role_id\",",
+							"        \"mst_service_location_id\",",
+							"        \"created_at\",",
+							"        \"modified_at\",",
+							"        \"role_name\",",
+							"        \"service_location\"",
+							"      ]",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"message\",",
+							"    \"data\"",
+							"  ]",
+							"}",
+							"",
+							"pm.test(\"Status Code should be 200\", function (){",
+							"    pm.response.to.have.status(200);",
+							"})",
+							"",
+							"pm.test(\"Verify response time is less than 150 ms\", function (){",
+							"    pm.expect(pm.response.responseTime).to.below(150)",
+							"})",
+							"",
+							"pm.test(\"Response message should be success\",function (){",
+							"    pm.expect(responseBody.message).to.be.eql(\"Success\")",
+							"})",
+							"",
+							"pm.test(\"Validate respnose json schema\", function(){",
+							"    pm.response.to.have.jsonSchema(responseSchema)",
+							"})",
+							"",
+							"pm.test(\"Verify user properties are present\", function(){",
+							"    pm.expect(responseBody.data).to.have.property(\"id\")",
+							"    pm.expect(responseBody.data).to.have.property(\"first_name\")",
+							"    pm.expect(responseBody.data).to.have.property(\"last_name\")",
+							"    pm.expect(responseBody.data).to.have.property(\"email_id\")",
+							"    pm.expect(responseBody.data).to.have.property(\"mobile_number\")",
+							"})",
+							"",
+							"pm.test(\"Verify if role is front desk\",function(){",
+							"    pm.expect(pm.response.json().data.role_name).to.be.eql(\"FrontDesk\")",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/userdetails",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"userdetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UserDetailsAPIRequestForFrontDeskSecurity",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Security Tests For User Details API Request for FD User\")",
+							"var responseBody = pm.response.json()",
+							"pm.test(\"Security: Verify if password field is not present in response\", function(){",
+							"    pm.expect(responseBody.data).to.not.have.property(\"password\")",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/userdetails",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"userdetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UserDetailsAPIRequestForFrontDeskSecurityNegative",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Negative Tests For User Details API Request for FD User (No Token Password)\")",
+							"pm.test(\"Verify if the response status code is 401\", function () {",
+							"    pm.response.to.have.status(401)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": ""
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/userdetails",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"userdetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CountAPIRequestForFrontDeskPositive",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// for revision go to lecture Count API Request in Postman section from 1:03 hr",
+							"",
+							"console.log(\"Positive Tests For Count API Request for FD User\")",
+							"var responseBody = pm.response.json()",
+							"",
+							"const responseSchema = {",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"message\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"data\": {",
+							"      \"type\": \"array\",",
+							"      \"items\": [",
+							"        {",
+							"          \"type\": \"object\",",
+							"          \"properties\": {",
+							"            \"label\": {",
+							"              \"type\": \"string\"",
+							"            },",
+							"            \"key\": {",
+							"              \"type\": \"string\"",
+							"            },",
+							"            \"count\": {",
+							"              \"type\": \"integer\"",
+							"            }",
+							"          },",
+							"          \"required\": [",
+							"            \"label\",",
+							"            \"key\",",
+							"            \"count\"",
+							"          ]",
+							"        },",
+							"        {",
+							"          \"type\": \"object\",",
+							"          \"properties\": {",
+							"            \"label\": {",
+							"              \"type\": \"string\"",
+							"            },",
+							"            \"key\": {",
+							"              \"type\": \"string\"",
+							"            },",
+							"            \"count\": {",
+							"              \"type\": \"integer\"",
+							"            }",
+							"          },",
+							"          \"required\": [",
+							"            \"label\",",
+							"            \"key\",",
+							"            \"count\"",
+							"          ]",
+							"        },",
+							"        {",
+							"          \"type\": \"object\",",
+							"          \"properties\": {",
+							"            \"label\": {",
+							"              \"type\": \"string\"",
+							"            },",
+							"            \"key\": {",
+							"              \"type\": \"string\"",
+							"            },",
+							"            \"count\": {",
+							"              \"type\": \"integer\"",
+							"            }",
+							"          },",
+							"          \"required\": [",
+							"            \"label\",",
+							"            \"key\",",
+							"            \"count\"",
+							"          ]",
+							"        }",
+							"      ]",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"message\",",
+							"    \"data\"",
+							"  ]",
+							"}",
+							"",
+							"pm.test(\"Status Code should be 200\", function (){  ",
+							"    pm.response.to.have.status(200);",
+							"})",
+							"",
+							"pm.test(\"Verify response time is less than 250 ms\", function (){",
+							"    pm.expect(pm.response.responseTime).to.below(250)",
+							"})",
+							"",
+							"pm.test(\"Response message should be success\",function (){",
+							"    pm.expect(responseBody.message).to.be.eql(\"Success\")",
+							"})",
+							"",
+							"pm.test(\"Validate respnose json schema\", function(){",
+							"    pm.response.to.have.jsonSchema(responseSchema)",
+							"})",
+							"",
+							"",
+							"pm.test(\"Verify if data array length is 3\", function(){",
+							"    pm.expect(responseBody.data.length).to.eql(3)",
+							"})",
+							"",
+							"",
+							"var expected_keys = [\"pending_for_delivery\", \"created_today\", \"pending_fst_assignment\"]",
+							"//console.log(expected_keys)",
+							"",
+							"var jsonData = pm.response.json()",
+							"var data = jsonData.data",
+							"//console.log(data)",
+							"",
+							"",
+							"",
+							"pm.test(\"Verify if the keys are present in response data array\", function () {",
+							"var actual_values = data.map(function(item){",
+							"    //console.log(item.key)",
+							"",
+							"    return item.key",
+							"})",
+							"    pm.expect(actual_values).to.be.members(expected_keys)",
+							"",
+							"})",
+							"",
+							"",
+							"var data = pm.response.json().data",
+							"//console.log(data.length)",
+							"",
+							"for (var index = 0; index < data.length; index++) {",
+							"    console.log(data[index].count)",
+							"",
+							"    pm.test(\"Validate if the count for the JSON Object is number or not\",function(){",
+							"    console.log(responseBody.data[index].count)",
+							"    pm.expect(responseBody.data[index].count).to.be.a('number')",
+							"})",
+							"}",
+							"",
+							"var created_today_count = pm.response.json().data[1].count",
+							"pm.collectionVariables.set(\"created_today_count\", created_today_count)",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/count",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"count"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CountAPIRequestForFrontDeskNegative",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code should be 401\",function(){",
+							"    console.log(pm.response.status)",
+							"    pm.response.to.have.status(401)",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": ""
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/count",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"count"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "MasterAPIRequestPositive",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Testing Master API - Positive Scenarios\")",
+							"",
+							"const responseSchema = {",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"message\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"data\": {",
+							"      \"type\": \"object\",",
+							"      \"properties\": {",
+							"        \"mst_oem\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"mst_model\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mst_product_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mst_product_id\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mst_product_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mst_product_id\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mst_product_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mst_product_id\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"mst_action_status\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"mst_warrenty_status\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"mst_platform\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"mst_product\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mst_oem_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mst_oem_id\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mst_oem_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mst_oem_id\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mst_oem_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mst_oem_id\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"mst_role\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"description\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"description\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"mst_service_location\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mobile_number\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"email_id\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"address\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"country\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"gstin\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_repair_line_engineer\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mobile_number\",",
+							"                \"email_id\",",
+							"                \"address\",",
+							"                \"pincode\",",
+							"                \"country\",",
+							"                \"gstin\",",
+							"                \"is_repair_line_engineer\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mobile_number\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"email_id\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"address\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"country\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"gstin\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_repair_line_engineer\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mobile_number\",",
+							"                \"email_id\",",
+							"                \"address\",",
+							"                \"pincode\",",
+							"                \"country\",",
+							"                \"gstin\",",
+							"                \"is_repair_line_engineer\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"code\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"mobile_number\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"email_id\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"address\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"country\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"gstin\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"is_repair_line_engineer\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"is_active\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"code\",",
+							"                \"mobile_number\",",
+							"                \"email_id\",",
+							"                \"address\",",
+							"                \"pincode\",",
+							"                \"country\",",
+							"                \"gstin\",",
+							"                \"is_repair_line_engineer\",",
+							"                \"is_active\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"mst_problem\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"name\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"created_at\": {",
+							"                  \"type\": \"string\"",
+							"                },",
+							"                \"modified_at\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"id\",",
+							"                \"name\",",
+							"                \"created_at\",",
+							"                \"modified_at\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        },",
+							"        \"map_fst_pincode\": {",
+							"          \"type\": \"array\",",
+							"          \"items\": [",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            },",
+							"            {",
+							"              \"type\": \"object\",",
+							"              \"properties\": {",
+							"                \"pincode\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_id\": {",
+							"                  \"type\": \"integer\"",
+							"                },",
+							"                \"mst_service_location_name\": {",
+							"                  \"type\": \"string\"",
+							"                }",
+							"              },",
+							"              \"required\": [",
+							"                \"pincode\",",
+							"                \"mst_service_location_id\",",
+							"                \"mst_service_location_name\"",
+							"              ]",
+							"            }",
+							"          ]",
+							"        }",
+							"      },",
+							"      \"required\": [",
+							"        \"mst_oem\",",
+							"        \"mst_model\",",
+							"        \"mst_action_status\",",
+							"        \"mst_warrenty_status\",",
+							"        \"mst_platform\",",
+							"        \"mst_product\",",
+							"        \"mst_role\",",
+							"        \"mst_service_location\",",
+							"        \"mst_problem\",",
+							"        \"map_fst_pincode\"",
+							"      ]",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"message\",",
+							"    \"data\"",
+							"  ]",
+							"}",
+							"",
+							"pm.test(\"Status Code should be 200\", function (){  ",
+							"    pm.response.to.have.status(200);",
+							"})",
+							"",
+							"pm.test(\"Verify response time is less than 250 ms\", function (){",
+							"    pm.expect(pm.response.responseTime).to.below(250)",
+							"})",
+							"",
+							"pm.test(\"Response message should be success\",function (){",
+							"    pm.expect(pm.response.json().message).to.be.eql(\"Success\")",
+							"})",
+							"",
+							"pm.test(\"Validate respnose json schema\", function(){",
+							"    pm.response.to.have.jsonSchema(responseSchema)",
+							"})",
+							"",
+							"pm.test(\"Verify whether the key mst_oem is present in the response\",function(){",
+							"    let jsonResponse = pm.response.json();",
+							"    console.log(jsonResponse.data)",
+							"    pm.expect(jsonResponse.data).to.have.property(\"mst_oem\")",
+							"    pm.expect(jsonResponse.data.mst_oem[0]).to.have.property(\"id\")",
+							"})",
+							"",
+							"var expected_keys = [\"mst_oem\",\"mst_model\",\"mst_action_status\",\"mst_warrenty_status\",\"mst_platform\",\"mst_product\",\"mst_role\",\"mst_service_location\",\"mst_problem\",\"map_fst_pincode\"]",
+							"",
+							"expected_keys.forEach(function(item){",
+							"pm.test(\"Verify if the key\"+item+\" item name is present in the responseBody\",function(){",
+							"    let jsonData = pm.response.json()",
+							"    pm.expect(jsonData.data).to.have.property(item)",
+							"})",
+							"})",
+							"",
+							"",
+							"pm.test(\"Verify key is storing a non empty arrya\",function(){",
+							"    let jsonData = pm.response.json()",
+							"",
+							"    expected_keys.forEach(function(item){",
+							"        console.log(\"Checking for the items:\"+item)",
+							"        pm.expect(Array.isArray(jsonData.data[item])).to.be.true",
+							"",
+							"    })",
+							"",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/master",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"master"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CreateJobAPIRequestPositive",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"var random = Math.random()",
+							"console.log(Math.floor(random*10000000000000+10000000000000))",
+							"",
+							"var imeiNumber = Math.floor(random*10000000000000+10000000000000)",
+							"",
+							"pm.collectionVariables.set(\"imeiNumber\",imeiNumber)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Create JOB API Request - Positive Scenarios\")",
+							"var responseBody = pm.response.json()",
+							"",
+							"var responseSchema = {",
+							"  \"type\": \"object\",",
+							"  \"properties\": {",
+							"    \"message\": {",
+							"      \"type\": \"string\"",
+							"    },",
+							"    \"data\": {",
+							"      \"type\": \"object\",",
+							"      \"properties\": {",
+							"        \"id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"mst_service_location_id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"mst_platform_id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"mst_warrenty_status_id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"mst_oem_id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"tr_customer_id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"tr_customer_product_id\": {",
+							"          \"type\": \"integer\"",
+							"        },",
+							"        \"job_number\": {",
+							"          \"type\": \"string\"",
+							"        }",
+							"      },",
+							"      \"required\": [",
+							"        \"id\",",
+							"        \"mst_service_location_id\",",
+							"        \"mst_platform_id\",",
+							"        \"mst_warrenty_status_id\",",
+							"        \"mst_oem_id\",",
+							"        \"tr_customer_id\",",
+							"        \"tr_customer_product_id\",",
+							"        \"job_number\"",
+							"      ]",
+							"    }",
+							"  },",
+							"  \"required\": [",
+							"    \"message\",",
+							"    \"data\"",
+							"  ]",
+							"}",
+							"",
+							"pm.test(\"Status Code should be 200\", function (){  ",
+							"    pm.response.to.have.status(200);",
+							"})",
+							"",
+							"",
+							"pm.test(\"Verify response time is less than 250 ms\", function (){",
+							"    pm.expect(pm.response.responseTime).to.below(250)",
+							"})",
+							"",
+							"pm.test(\"Response message should be success\",function (){",
+							"    pm.expect(responseBody.message).to.be.eql(\"Job created successfully. \")",
+							"})",
+							"",
+							"var expected_keys = [\"id\",\"mst_service_location_id\",\"mst_platform_id\",\"mst_warrenty_status_id\",\"mst_oem_id\",\"tr_customer_id\",\"tr_customer_product_id\",\"job_number\"]",
+							"",
+							"",
+							"expected_keys.forEach(function(key){",
+							"",
+							"pm.test(\"Verify if \"+key+\"id is present in response data\",function(){",
+							"    pm.expect(responseBody.data).to.have.property(key)",
+							"    })",
+							"})",
+							"",
+							"pm.test(\"Verify job_number starts with JOB_\",function(){",
+							"    pm.expect(responseBody.data.job_number.startsWith(\"JOB_\")).to.be.true",
+							"})",
+							"",
+							"",
+							"",
+							"",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"mst_service_location_id\": 0,\n    \"mst_platform_id\": 2,\n    \"mst_warrenty_status_id\": 1,\n    \"mst_oem_id\": 1,\n    \"customer\": {\n        \"first_name\": \"Dharamyudh\",\n        \"last_name\": \"Singh\",\n        \"mobile_number\": \"1234567890\",\n        \"mobile_number_alt\": \"\",\n        \"email_id\": \"being979@gmail.com\",\n        \"email_id_alt\": \"\"\n    },\n    \"customer_address\": {\n        \"flat_number\": \"121\",\n        \"apartment_name\": \"Jupiter\",\n        \"street_name\": \"Thane\",\n        \"landmark\": \"Saturn\",\n        \"area\": \"400101\",\n        \"pincode\": \"400101\",\n        \"country\": \"India\",\n        \"state\": \"Maharashtra\"\n    },\n    \"customer_product\": {\n        \"dop\": \"2025-08-10T18:30:00.000Z\",\n        \"serial_number\": \"{{imeiNumber}}\",\n        \"imei1\": \"{{imeiNumber}}\",\n        \"imei2\": \"{{imeiNumber}}\",\n        \"popurl\": \"2025-08-10T18:30:00.000Z\",\n        \"product_id\": 1,\n        \"mst_model_id\": 1\n    },\n    \"problems\": [\n        {\n            \"id\": 2,\n            \"remark\": \"Battery\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/job/create",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"job",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CountAPIRequestForFrontDesk",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Checking if the count for the created jobs today is greater than old value\")",
+							"",
+							"pm.test(\"Verify count for job create today is incremented\",function(){",
+							"    let responseBody = pm.response.json()",
+							"    let newCountValue = responseBody.data[1].count;",
+							"    let oldCountValue = pm.collectionVariables.get(\"created_today_count\")",
+							"    pm.expect(newCountValue).to.be.greaterThan(oldCountValue);",
+							"})"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/count",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"count"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DetailsAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"details_key\":\"pending_for_delivery\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/details",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SearchAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NCwiZmlyc3RfbmFtZSI6ImZkIiwibGFzdF9uYW1lIjoiZmQiLCJsb2dpbl9pZCI6ImlhbWZkIiwibW9iaWxlX251bWJlciI6Ijg4OTk3NzY2NTUiLCJlbWFpbF9pZCI6Im1hcmtAZ21haWwuY29tIiwicGFzc3dvcmQiOiI1ZjRkY2MzYjVhYTc2NWQ2MWQ4MzI3ZGViODgyY2Y5OSIsInJlc2V0X3Bhc3N3b3JkX2RhdGUiOm51bGwsImxvY2tfc3RhdHVzIjowLCJpc19hY3RpdmUiOjEsIm1zdF9yb2xlX2lkIjo1LCJtc3Rfc2VydmljZV9sb2NhdGlvbl9pZCI6MSwiY3JlYXRlZF9hdCI6IjIwMjEtMTEtMDNUMDg6MDY6MjMuMDAwWiIsIm1vZGlmaWVkX2F0IjoiMjAyMS0xMS0wM1QwODowNjoyMy4wMDBaIiwicm9sZV9uYW1lIjoiRnJvbnREZXNrIiwic2VydmljZV9sb2NhdGlvbiI6IlNlcnZpY2UgQ2VudGVyIEEiLCJpYXQiOjE3NTUwMDE3MjB9.Dy5-2GdY_KjWLpDXmGRg55MMNUv8t-6m19z4Xm1D34Q"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"searchText\":\"{{jobNumber}}\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/job/search",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"job",
+						"search"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "JobDetailsAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/job/details/{{jobNumber}}",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"job",
+						"details",
+						"{{jobNumber}}"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginAPIRequestForSupervisor",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var responseBody = pm.response.json()",
+							"console.log(responseBody)",
+							"console.log(responseBody.data)",
+							"console.log(responseBody.data.token)",
+							"pm.collectionVariables.set(\"suptoken\",responseBody.data.token)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"username\": \"iamsup\",\n    \"password\": \"password\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/login",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UserDetailsAPIRequestForSupervisor",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{suptoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/userdetails",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"userdetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CountAPIRequestForSupervisor",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{suptoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/count",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"count"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PendingForAssignmentAPIRequest",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{suptoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/job/pending",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"job",
+						"pending"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "EngineerMappedToCenterAPIRequest",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var responseBody = pm.response.json();",
+							"console.log(responseBody.data[0].id);",
+							"",
+							"pm.collectionVariables.set(\"engid\",responseBody.data[0].id)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{suptoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/engineer/mapped",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"engineer",
+						"mapped"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AssignJobToEngineerAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiZmlyc3RfbmFtZSI6IkpvaG4iLCJsYXN0X25hbWUiOiJDZW5hIiwibG9naW5faWQiOiJpYW1zdXAiLCJtb2JpbGVfbnVtYmVyIjoiOTk4ODc3ODg5OSIsImVtYWlsX2lkIjoiam9obkBnbWFpbC5jb20iLCJwYXNzd29yZCI6IjVmNGRjYzNiNWFhNzY1ZDYxZDgzMjdkZWI4ODJjZjk5IiwicmVzZXRfcGFzc3dvcmRfZGF0ZSI6bnVsbCwibG9ja19zdGF0dXMiOjAsImlzX2FjdGl2ZSI6MSwibXN0X3JvbGVfaWQiOjIsIm1zdF9zZXJ2aWNlX2xvY2F0aW9uX2lkIjoxLCJjcmVhdGVkX2F0IjoiMjAyMS0xMS0wM1QwODowNjoyMy4wMDBaIiwibW9kaWZpZWRfYXQiOiIyMDIxLTEyLTIwVDA3OjQyOjAwLjAwMFoiLCJyb2xlX25hbWUiOiJTdXBlcnZpc29yIiwic2VydmljZV9sb2NhdGlvbiI6IlNlcnZpY2UgQ2VudGVyIEEiLCJpYXQiOjE3NTUwMDIxMDJ9.f-OCtnreX0U0MgCS_rVMF_C09Nfks4l4k2hzNpbSdeA"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"job_id\":{{jobID}},\"engineer_id\":{{engid}}}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/engineer/assign",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"engineer",
+						"assign"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PendingForAssignementAPIRequest",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{suptoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/job/pending",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"job",
+						"pending"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginAPIRequestForEngineer",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var responseBody = pm.response.json()",
+							"console.log(responseBody.data.token)",
+							"pm.collectionVariables.set(\"engtoken\",responseBody.data.token)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"username\":\"iameng\",\"password\":\"password\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/login",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UserDetailsAPIRequestForEngineer",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{engtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/userdetails",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"userdetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CountAPIRequestForEngineer",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{engtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/count",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"count"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PendingForRepairDetailsAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{engtoken}}"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"details_key\":\"pending_for_repair\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/details",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "RepairCompletedAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{engtoken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"details_key\":\"repair_completed\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/details",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "JobAssignedToEngineerAPIRequest",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{engtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/engineer/myjobs",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"engineer",
+						"myjobs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "MasterAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{engtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/master",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"master"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "RepairCompleteAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{engtoken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"job_id\": {{jobID}},\n    \"problems\": [\n        {\n            \"id\": {{engid}},\n            \"remark\": \"Phone Repaired\"\n        }\n    ]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/engineer/repaircomplete",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"engineer",
+						"repaircomplete"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginAPIRequestForQC",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var responseBody = pm.response.json()",
+							"console.log(responseBody.data.token)",
+							"pm.collectionVariables.set(\"qctoken\",responseBody.data.token)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"username\":\"iamqc\",\"password\":\"password\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/login",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UserDetailsAPIRequestForQC",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{qctoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/userdetails",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"userdetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CountAPIRequestForQC",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{qctoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/count",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"count"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PendingForQCAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{qctoken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"details_key\":\"pending_for_qc\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/details",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "QCCompletedAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{qctoken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"details_key\":\"qc_completed\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/details",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"details"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "QCJobListAPIRequest",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{qctoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/qc",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"qc"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CompleteQCForJobAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiZmlyc3RfbmFtZSI6InFjIiwibGFzdF9uYW1lIjoicWMiLCJsb2dpbl9pZCI6ImlhbXFjIiwibW9iaWxlX251bWJlciI6Ijg4OTk3NzY2NTUiLCJlbWFpbF9pZCI6Im1hcmtAZ21haWwuY29tIiwicGFzc3dvcmQiOiI1ZjRkY2MzYjVhYTc2NWQ2MWQ4MzI3ZGViODgyY2Y5OSIsInJlc2V0X3Bhc3N3b3JkX2RhdGUiOm51bGwsImxvY2tfc3RhdHVzIjowLCJpc19hY3RpdmUiOjEsIm1zdF9yb2xlX2lkIjo0LCJtc3Rfc2VydmljZV9sb2NhdGlvbl9pZCI6MSwiY3JlYXRlZF9hdCI6IjIwMjEtMTEtMDNUMDg6MDY6MjMuMDAwWiIsIm1vZGlmaWVkX2F0IjoiMjAyMS0xMS0wM1QwODowNjoyMy4wMDBaIiwicm9sZV9uYW1lIjoiUUMiLCJzZXJ2aWNlX2xvY2F0aW9uIjoiU2VydmljZSBDZW50ZXIgQSIsImlhdCI6MTc1NTAwMjQzNX0.2S7MabrZ40iM4FiJ64uaL2EAzEDxCIIt1SA_KphQ7HU"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"job_id\":{{jobID}}}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/qc",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"qc"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "QCJobListAPIRequest",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{qctoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/qc",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"qc"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "LoginAPIrequestForFrontDesk",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"console.log(\"Inside Post Response\")",
+							"",
+							"console.log(pm.variables.get(\"username\"))",
+							"",
+							"var responseBody = pm.response.json()",
+							"console.log(responseBody)",
+							"console.log(responseBody.data)",
+							"console.log(responseBody.data.token)",
+							"pm.collectionVariables.set(\"fdtoken\",responseBody.data.token)"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"username\":\"iamfd\",\"password\":\"password\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/login",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UserDetailsAPIRequestForFrontDesk",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/userdetails",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"userdetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "CountAPIRequestForFrontDesk",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/dashboard/count",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"dashboard",
+						"count"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PendingForDeliveryJobDetailsAPIRequest",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/userdetails",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"userdetails"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "ReadyForDeliveryJobsAPIRequest",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/fd/readyfordelivery",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"fd",
+						"readyfordelivery"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeliverToCustomerAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"job_id\": {{jobID}}\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/fd/delivertocustomer",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"fd",
+						"delivertocustomer"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "SearchJobDetailsAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"searchText\":\"{{jobNumber}}\"}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{BASE_URL}}/job/search",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"job",
+						"search"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "JobDetailsAPIRequest",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "{{fdtoken}}"
+					}
+				],
+				"url": {
+					"raw": "{{BASE_URL}}/job/details/{{jobNumber}}",
+					"host": [
+						"{{BASE_URL}}"
+					],
+					"path": [
+						"job",
+						"details",
+						"{{jobNumber}}"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "fdtoken",
+			"value": ""
+		},
+		{
+			"key": "imeiNumber",
+			"value": ""
+		},
+		{
+			"key": "jobID",
+			"value": ""
+		},
+		{
+			"key": "jobNumber",
+			"value": ""
+		},
+		{
+			"key": "suptoken",
+			"value": ""
+		},
+		{
+			"key": "engid",
+			"value": ""
+		},
+		{
+			"key": "engtoken",
+			"value": ""
+		},
+		{
+			"key": "qctoken",
+			"value": ""
+		},
+		{
+			"key": "created_today_count",
+			"value": ""
+		}
+	]
+}
